@@ -1351,29 +1351,29 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel[hidden]{display:none!important}
 
 
-/* Ministry logo watermark — visible over all page sections without blocking interaction */
+/* Ministry logo watermark — high-contrast treatment for the dark theme */
 body {
   position: relative;
-  isolation: isolate;
   background-color: var(--paper);
 }
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 100000;
   pointer-events: none;
   background-image: url("/image-14.jpg");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: min(52vw, 540px) auto;
-  opacity: .105;
-  mix-blend-mode: multiply;
+  background-size: min(58vw, 600px) auto;
+  opacity: .24;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
 }
 @media (max-width: 760px) {
   body::before {
-    background-size: min(76vw, 370px) auto;
+    background-size: min(82vw, 410px) auto;
     background-position: center center;
-    opacity: .09;
+    opacity: .22;
   }
 }
