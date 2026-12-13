@@ -1272,3 +1272,39 @@ body:has(a[href="/publications"].active) h3,
     opacity: .22;
   }
 }
+
+
+/* December 2026 — full-width ministry crest watermark in every page header */
+.hero::before,
+.page-hero::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:url("/image-14.jpg")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:min(82vw, 1080px) auto!important;
+  opacity:.20!important;
+  mix-blend-mode:screen!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.hero-copy,
+.page-hero h1,
+.page-hero .lead,
+.page-hero .eyebrow{
+  position:relative!important;
+  z-index:2!important;
+}
+@media(max-width:760px){
+  .hero::before,
+  .page-hero::before{
+    background-position:center center!important;
+    background-size:112vw auto!important;
+    opacity:.17!important;
+  }
+}
