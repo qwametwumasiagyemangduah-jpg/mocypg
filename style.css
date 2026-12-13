@@ -1150,126 +1150,6 @@ footer .social:hover{background:#173b63!important}
 }
 
 
-/* Optional dark theme — formal, high-contrast institutional palette. */
-:root{
-  color-scheme:dark;
-  --navy:#101d30;
-  --blue:#274b72;
-  --gold:#d2b16f;
-  --paper:#111923;
-  --ink:#e8edf3;
-  --muted:#a8b4c2;
-  --line:#334150;
-  --white:#182330;
-  --soft-gold:#332d21;
-}
-:root body{background:#111923!important;color:#e8edf3!important}
-:root .top{background:#131f2d!important;border-color:#344252!important;box-shadow:0 2px 10px #0003!important}
-:root .brand strong,
-:root .top nav a,
-:root .section h2,
-:root .section h3,
-:root .resource-links b,
-:root .quick-access-card strong,
-:root .person-info h3,
-:root .contact-message-panel h3,
-:root .library-toolbar h2,
-:root .library-categories h2{color:#edf2f7!important}
-:root .brand span,
-:root .bodycopy,
-:root .muted,
-:root .dept p,
-:root .values p,
-:root .resource-links small,
-:root .resource-list p,
-:root .publication-card>p,
-:root .launch-copy p{color:#aeb9c7!important}
-:root .section,
-:root .intro,
-:root .resources,
-:root .two-col,
-:root .contact-layout,
-:root .gallery-section,
-:root .resource-list,
-:root .home-updates{background:#111923!important}
-:root .callout,
-:root .quick-access,
-:root .ticker{background:#1a2633!important;color:#dce4ec!important;border-color:#354252!important}
-:root .page-hero{background:#101d30!important}
-:root .dark-section{background:#0b1420!important}
-:root .focus-grid article{background:#121f2d!important;border-color:#354354!important}
-:root .values article,
-:root .person,
-:root .dept,
-:root .empty-state,
-:root .resource-list article,
-:root .resource-links a,
-:root .quick-access-card,
-:root .home-update-card,
-:root .publication-card,
-:root .publication-library .publication-card,
-:root .site-search-form,
-:root .site-search-result,
-:root .directory-tools,
-:root .contact-message-panel,
-:root .launch-fact,
-:root .launch-programme article,
-:root .gallery-grid figure,
-:root .contact-community-link,
-:root .library-toolbar input,
-:root .directory-tools input,
-:root .site-search-form input,
-:root #contact-email-form input,
-:root #contact-email-form select,
-:root #contact-email-form textarea{
-  background:#192634!important;color:#e7edf4!important;border-color:#3a4959!important;
-}
-:root .portrait,
-:root .gallery-grid img{background:#263442!important}
-:root .notice,
-:root .gallery-note,
-:root .launch-note,
-:root .library-empty{background:#202b36!important;color:#e0e7ef!important;border-color:#c6a15b!important}
-:root .notice p,
-:root .launch-note,
-:root .gallery-note p{color:#c0cad5!important}
-:root .contact-card{background:#0b1420!important}
-:root .contact-community-link strong,
-:root .contact-community-link>b{color:#e6c783!important}
-:root .publication-status{background:#203c31!important;color:#a9dfbd!important}
-:root .publication-card-icon{background:#263442!important;color:#e1c17e!important}
-:root .site-search-result small,
-:root .resource-links a>span,
-:root .resource-links strong{color:#e1c17e!important}
-:root .site-search-result p{color:#b5c0cc!important}
-:root .launch-poster{background:#192634!important;border-color:#3a4959!important}
-:root .launch-countdown{background:#192634!important;color:#edf2f7!important;border-color:#6f5c39!important}
-:root .welcome-toast{background:#192634!important;color:#edf2f7!important;border-color:#c6a15b!important}
-:root .welcome-toast-copy small{color:#b8c3cf!important}
-:root footer{background:#080f18!important}
-:root .footlinks a,
-:root footer p{color:#b0bdca!important}
-:root .social{border-color:#465363!important}
-:root .btn.navy,
-:root .btn:not(.gold){background:#274b72!important;border-color:#45627f!important}
-:root .btn.gold{background:#d2b16f!important;color:#152235!important}
-:root .install-app{background:#274b72!important;border-color:#c6a15b!important}
-:root .site-search-trigger{background:#192634!important;color:#edf2f7!important;border-color:#465363!important}
-:root .theme-toggle{background:#192634;color:#f2d99e;border-color:#6f5c39}
-.theme-toggle{
-  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
-  min-height:36px;padding:8px 11px;border:1px solid #dfe4ea;border-radius:2px;
-  background:#fff;color:#102039;font:700 11px Arial,Helvetica,sans-serif;cursor:pointer;
-}
-.theme-toggle:hover{border-color:var(--gold)}
-.theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:680px){
-  .theme-toggle{order:3;padding:8px 9px;font-size:10px}
-  .top .install-app{order:4}
-  .top .menu{order:5}
-  .top nav{order:6}
-}
-
 /* Mobile navigation reliability patch */
 @media (max-width: 680px) {
   .top { position: relative; }
@@ -1351,7 +1231,7 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel[hidden]{display:none!important}
 
 
-/* Ministry logo watermark — high-contrast treatment for the dark theme */
+/* Ministry logo watermark — subtle on the restored light theme */
 body {
   position: relative;
   background-color: var(--paper);
@@ -1366,14 +1246,13 @@ body::before {
   background-repeat: no-repeat;
   background-position: center center;
   background-size: min(58vw, 600px) auto;
-  opacity: .24;
-  filter: grayscale(1) invert(1);
-  mix-blend-mode: screen;
+  opacity: .09;
+  mix-blend-mode: multiply;
 }
 @media (max-width: 760px) {
   body::before {
     background-size: min(82vw, 410px) auto;
     background-position: center center;
-    opacity: .22;
+    opacity: .08;
   }
 }
