@@ -1231,26 +1231,44 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel[hidden]{display:none!important}
 
 
-/* Ministry logo watermark — separate pseudo-element from the Ghana-colour body::before stripe */
-body {
+
+/* Ministry crest watermark — placed inside the page title banners only */
+.hero,
+.page-hero {
   position: relative;
   isolation: isolate;
-  background-color: var(--paper);
+  overflow: hidden;
 }
-body::after {
+.hero::before,
+.page-hero::before {
   content: "";
-  position: fixed;
+  display: block !important;
+  position: absolute;
   inset: 0;
-  z-index: 19;
+  z-index: 0;
   pointer-events: none;
-  background: url("/image-14.jpg") center center / min(72vw, 760px) auto no-repeat fixed;
-  opacity: .18;
-  mix-blend-mode: multiply;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-image: url("/image-14.jpg");
+  background-repeat: no-repeat;
+  background-position: right 16% center;
+  background-size: clamp(210px, 28vw, 390px) auto;
+  opacity: .24;
+  mix-blend-mode: screen;
+}
+.hero-copy,
+.page-hero h1,
+.page-hero .lead,
+.page-hero .eyebrow {
+  position: relative;
+  z-index: 2;
 }
 @media (max-width: 760px) {
-  body::after {
-    background-size: min(94vw, 520px) auto;
-    background-position: center center;
-    opacity: .16;
+  .hero::before,
+  .page-hero::before {
+    background-position: right 7% center;
+    background-size: min(48vw, 220px) auto;
+    opacity: .22;
   }
 }
