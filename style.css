@@ -1231,29 +1231,31 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel[hidden]{display:none!important}
 
 
-/* Ministry logo watermark — floating background layer, matching the personal-site treatment */
+/* Ministry logo watermark — use the full-screen background layer.
+   Explicitly overrides the earlier body:before tricolour top-border rules. */
 body {
   position: relative;
   isolation: isolate;
   background-color: var(--paper);
 }
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  background-image: url("/image-14.jpg");
-  background-repeat: no-repeat;
-  background-position: center 52%;
-  background-size: min(72vw, 760px) auto;
-  opacity: .19;
-  mix-blend-mode: multiply;
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  background: url("/image-14.jpg") center 52% / min(72vw, 760px) auto no-repeat fixed !important;
+  opacity: .17 !important;
+  mix-blend-mode: multiply !important;
 }
 @media (max-width: 760px) {
   body::before {
-    background-size: min(94vw, 520px) auto;
-    background-position: center 48%;
-    opacity: .17;
+    background-size: min(94vw, 520px) auto !important;
+    background-position: center 48% !important;
+    opacity: .15 !important;
   }
 }
