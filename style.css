@@ -1349,3 +1349,31 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel{display:block!important;visibility:visible!important;z-index:2147483000!important}
 .ministry-push-panel.is-visible{opacity:1!important;transform:translateY(0)!important;pointer-events:auto!important}
 .ministry-push-panel[hidden]{display:none!important}
+
+
+/* Ministry identity watermark — fixed, subtle logo backdrop across every page */
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/image-14.jpg");
+  background-repeat: no-repeat;
+  background-position: center 52%;
+  background-size: min(54vw, 560px) auto;
+  opacity: .075;
+  filter: saturate(.82);
+}
+@media (max-width: 760px) {
+  body::before {
+    background-size: min(78vw, 390px) auto;
+    background-position: center 48%;
+    opacity: .065;
+  }
+}
