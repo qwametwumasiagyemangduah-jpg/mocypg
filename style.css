@@ -1367,3 +1367,28 @@ body:has(a[href="/publications"].active) h3,
   position:relative;
   z-index:2;
 }
+
+
+/* December 2026 — reliable crest watermark on every inner-page banner.
+   Use layered backgrounds instead of pseudo-elements, which were being
+   suppressed by the legacy page-hero decorative rules. */
+.page-hero{
+  position:relative!important;
+  overflow:hidden!important;
+  background-color:#081a33!important;
+  background-image:
+    linear-gradient(rgba(8,26,51,.76),rgba(8,26,51,.76)),
+    url("/image-14.jpg")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,100% 100%!important;
+}
+.page-hero:before{display:none!important;content:none!important}
+.page-hero:after{display:none!important;content:none!important}
+.page-hero>*{position:relative;z-index:1}
+@media(max-width:760px){
+  .page-hero{
+    background-size:100% 100%,100% 100%!important;
+    background-position:center center,center center!important;
+  }
+}
