@@ -1231,28 +1231,29 @@ body:has(a[href="/publications"].active) h3,
 .ministry-push-panel[hidden]{display:none!important}
 
 
-/* Ministry logo watermark — subtle on the restored light theme */
+/* Ministry logo watermark — floating background layer, matching the personal-site treatment */
 body {
   position: relative;
+  isolation: isolate;
   background-color: var(--paper);
 }
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 100000;
+  z-index: 20;
   pointer-events: none;
   background-image: url("/image-14.jpg");
   background-repeat: no-repeat;
-  background-position: center center;
-  background-size: min(58vw, 600px) auto;
-  opacity: .09;
+  background-position: center 52%;
+  background-size: min(72vw, 760px) auto;
+  opacity: .19;
   mix-blend-mode: multiply;
 }
 @media (max-width: 760px) {
   body::before {
-    background-size: min(82vw, 410px) auto;
-    background-position: center center;
-    opacity: .08;
+    background-size: min(94vw, 520px) auto;
+    background-position: center 48%;
+    opacity: .17;
   }
 }
