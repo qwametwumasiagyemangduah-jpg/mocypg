@@ -1,0 +1,7 @@
+import {randomUUID} from "node:crypto";
+import {database,ensureTables} from "../lib/db.js";
+import {requireAdmin,requireSameOrigin} from "../lib/auth.js";
+export default async function handler(req,res){res.setHeader("Cache-Control","no-store");try{const sql=database();await ensureTables(sql);
+if(req.method==="POST"){if(!requireSameOrigin(req,res))return;const {name,email,subject,message}=req.body||{};if(typeof name!=="string"||!name.trim()||typeof message!=="string"||message.trim().length<5)return res.status(400).json({error:"Please provide your name and a message."});if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160))return res.status(400).json({error:"Please provide a valid email address."});await sql.query("INSERT INTO contact_messages (id,name,email,subject,message) VALUES ($1,$2,$3,$4,$5)",[randomUUID(),name.trim().slice(0,100),email?.trim()||null,String(subject||"General enquiry").slice(0,160),message.trim().slice(0,3000)]);return res.status(201).json({ok:true});}
+if(req.method==="GET"){if(!requireAdmin(req,res))return;const rows=await sql.query("SELECT id,name,email,subject,message,created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200");return res.status(200).json({messages:rows});}
+return res.status(405).json({error:"Method not allowed."});}catch(error){console.error("messages API",error);return res.status(500).json({error:error.message||"The messages service is unavailable."});}}
