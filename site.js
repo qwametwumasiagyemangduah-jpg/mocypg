@@ -358,3 +358,30 @@ document.addEventListener('DOMContentLoaded', () => {
   refresh();
   window.setTimeout(() => panel.classList.add('is-visible'), 1800);
 });
+
+
+/* Accessible scroll reveals and gentle page entrance motion */
+(() => {
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('motion-ready');
+  if (reduceMotion) return;
+  const candidates = document.querySelectorAll(
+    'main section, .section, .card, .news-card, .publication-card, .about-priority-grid article, .about-purpose-cards article, .programme-card, .department-card, .leadership-card, .gallery-item'
+  );
+  candidates.forEach((el) => {
+    if (!el.classList.contains('reveal-on-scroll')) el.classList.add('reveal-on-scroll');
+  });
+  if (!('IntersectionObserver' in window)) {
+    candidates.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  candidates.forEach((el) => observer.observe(el));
+})();
