@@ -15,11 +15,11 @@
 <div id="loginView" class="loginwrap">
   <form id="loginForm" class="login">
     <div class="brand"><img src="image-14.jpg" alt=""><div style="color:var(--navy)">Youth Parliament Ghana<small style="color:var(--muted)">Ministry Admin Portal</small></div></div>
-    <h1>Administrator sign in</h1><p>Sign in with an authorised Supabase account to manage ministry announcements and view contact messages.</p>
-    <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="username" required></div>
+    <h1>Administrator sign in</h1><p>Enter the administrator password to access the Ministry website dashboard.</p>
+    
     <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
-    <button class="primary" style="width:100%" type="submit">Sign in securely</button><p id="loginError" class="error"></p>
-    <p style="font-size:11px">Access is restricted to accounts authorised in Supabase. Public visitors cannot sign in unless an account is created and approved.</p>
+    <button class="primary" style="width:100%" type="submit">Sign in</button><p id="loginError" class="error"></p>
+    <p style="font-size:11px">Private administrator access. Your session is protected by a secure, server-issued cookie.</p>
   </form>
 </div>
 <div id="appView" class="shell hidden">
@@ -35,7 +35,7 @@
   <main class="main">
     <header class="topbar"><div><h1 id="pageTitle">Dashboard overview</h1><p>Manage ministry updates from one place.</p></div><div class="row"><a href="/" style="font-size:13px;color:var(--navy);font-weight:700;text-decoration:none">View website ↗</a><button id="signOut" class="quiet">Sign out</button></div></header>
     <div class="content">
-      <div id="globalNotice" class="notice">Connect this page to your Supabase project to load live records.</div>
+      <div id="globalNotice" class="notice">Secure password access is enabled. The content-management data service still needs to be connected.</div>
       <section id="page-overview">
         <div class="grid">
           <div class="card metric"><span>Announcements</span><strong id="announcementCount">—</strong></div>
@@ -63,18 +63,13 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-/* Replace these two placeholders with the project's PUBLIC URL and anon/publishable key.
-   Never put a service_role or secret key in browser code. */
-const SUPABASE_URL = "https://ktkaxdkgdtjroeoypcwv.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
-const configured = SUPABASE_ANON_KEY !== "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
 let sb = null, currentUser = null, announcements = [];
 const $ = id => document.getElementById(id);
 function notice(message, error=false){$('globalNotice').textContent=message;$('globalNotice').style.background=error?'#fff0f0':'#fff7df';$('globalNotice').style.color=error?'#a72c2c':'#6b5015';}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showApp(user){currentUser=user;$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user.email||'Authorised user';}
+function showApp(user){currentUser=user;$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user.email||'Administrator';}
 function showLogin(){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');}
 function go(page){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({overview:'Dashboard overview',announcements:'Announcements',messages:'Contact messages'})[page];if(page==='announcements')loadAnnouncements();if(page==='messages')loadMessages();}
 async function loadAnnouncements(){
@@ -97,11 +92,10 @@ async function saveAnnouncement(e){e.preventDefault();$('announcementFeedback').
 }
 async function deleteAnnouncement(id){if(!confirm('Delete this announcement permanently?'))return;const {error}=await sb.from('announcements').delete().eq('id',id);if(error){notice('Delete failed: '+error.message,true);return;}await loadAnnouncements();notice('Announcement deleted.');}
 async function loadMessages(){if(!sb)return;const box=$('messagesTable');box.innerHTML='<div class="empty">Loading…</div>';const {data,error}=await sb.from('contact_messages').select('*').order('created_at',{ascending:false}).limit(100);if(error){box.innerHTML='<p class="error">'+esc(error.message)+'</p>';notice('Could not load messages. Check the contact_messages schema and administrator-only policies.',true);return;}const rows=data||[];$('messageCount').textContent=rows.length;if(!rows.length){box.innerHTML='<div class="empty">No messages found.</div>';return;}box.innerHTML='<table><thead><tr><th>Sender</th><th>Message</th><th>Received</th></tr></thead><tbody>'+rows.map(m=>'<tr><td><strong>'+esc(m.name||m.full_name||'Unknown sender')+'</strong><span class="muted">'+esc(m.email||'No email provided')+'</span></td><td>'+esc(m.message||m.content||m.subject||'—')+'</td><td>'+esc(m.created_at?new Date(m.created_at).toLocaleString():'—')+'</td></tr>').join('')+'</tbody></table>';}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';if(!configured){$('loginError').textContent='Setup required: add your Supabase anon/publishable key in admin.html first.';return;}const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginError').textContent=error.message;return;}showApp(data.user);notice('Signed in. Loading dashboard data…');await Promise.all([loadAnnouncements(),loadMessages()]);});
-$('signOut').onclick=async()=>{if(sb)await sb.auth.signOut();currentUser=null;showLogin();};
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';const button=$('loginForm').querySelector('button[type="submit"]');button.disabled=true;button.textContent='Checking…';try{const response=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Unable to sign in.');showApp({email:'Administrator'});notice('Password accepted. The dashboard is open; live content tools still require their data service to be connected.');}catch(error){$('loginError').textContent=error.message;}finally{button.disabled=false;button.textContent='Sign in';$('password').value='';}});
+$('signOut').onclick=async()=>{try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});}finally{currentUser=null;showLogin();}};
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 $('announcementForm').addEventListener('submit',saveAnnouncement);$('resetEditor').onclick=resetEditor;$('refreshAnnouncements').onclick=loadAnnouncements;$('refreshMessages').onclick=loadMessages;
-if(configured){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});sb.auth.getSession().then(async({data})=>{if(data.session){showApp(data.session.user);await Promise.all([loadAnnouncements(),loadMessages()]);notice('Connected to Supabase.');}else showLogin();});sb.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin();});}
-else notice('Setup required: paste your Supabase anon/publishable key into admin.html, then apply the secure SQL setup before using this dashboard.');
+fetch('/api/session',{credentials:'same-origin'}).then(response=>{if(!response.ok)throw new Error('No active session');return response.json();}).then(()=>{showApp({email:'Administrator'});notice('Your administrator session is active. Live content tools still need a data service connection.');}).catch(()=>showLogin());
 </script>
 </body></html>
