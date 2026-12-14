@@ -1427,3 +1427,61 @@ body:has(a[href="/publications"].active) h3,
 @media(max-width:900px){.about-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-purpose{grid-template-columns:1fr;gap:30px}}
 @media(max-width:760px){.about-hero{min-height:0}.about-intro,.about-institution{grid-template-columns:1fr;gap:28px}.about-section-label{gap:15px}.about-priority-grid{grid-template-columns:1fr 1fr}.about-priority-grid article{min-height:230px;padding:20px 16px}.about-priority-grid h3{margin-top:25px;font-size:18px}.about-purpose-cards{grid-template-columns:1fr}.about-institution-mark{min-height:180px}}
 @media(max-width:420px){.about-priority-grid{grid-template-columns:1fr}.about-priority-grid article{min-height:190px}}
+
+
+/* Ministry motion system — restrained, accessible and consistent across pages */
+@keyframes ministryFadeUp {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes ministrySoftZoom {
+  from { opacity: 0; transform: scale(.975); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ministryFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes ministryShimmer {
+  0% { background-position: 150% 0; }
+  100% { background-position: -150% 0; }
+}
+html { scroll-behavior: smooth; }
+body.motion-ready .hero-copy,
+body.motion-ready .page-hero > *,
+body.motion-ready .programme-banner > * {
+  animation: ministryFadeUp .75s cubic-bezier(.2,.7,.2,1) both;
+}
+body.motion-ready .hero-copy > *:nth-child(2),
+body.motion-ready .page-hero > *:nth-child(2) { animation-delay: .12s; }
+body.motion-ready .hero-copy > *:nth-child(3),
+body.motion-ready .page-hero > *:nth-child(3) { animation-delay: .22s; }
+.reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-on-scroll.is-revealed { opacity: 1; transform: translateY(0); }
+.reveal-on-scroll:nth-child(2) { transition-delay: .07s; }
+.reveal-on-scroll:nth-child(3) { transition-delay: .14s; }
+.reveal-on-scroll:nth-child(4) { transition-delay: .21s; }
+.card, .news-card, .publication-card, .about-priority-grid article, .about-purpose-cards article,
+.programme-card, .department-card, .leadership-card, .gallery-item {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.card:hover, .news-card:hover, .publication-card:hover, .about-priority-grid article:hover,
+.about-purpose-cards article:hover, .programme-card:hover, .department-card:hover,
+.leadership-card:hover, .gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(4,18,38,.14);
+}
+nav a, .nav-links a { position: relative; }
+nav a::after, .nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px;
+  background: var(--gold, #d7b66f); transition: right .25s ease;
+}
+nav a:hover::after, nav a.active::after, .nav-links a:hover::after, .nav-links a.active::after { right: 0; }
+button, .btn, a.button { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+button:hover, .btn:hover, a.button:hover { transform: translateY(-2px); }
+.hero::after { animation: ministrySoftZoom 1.1s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal-on-scroll { opacity: 1; transform: none; }
+}
