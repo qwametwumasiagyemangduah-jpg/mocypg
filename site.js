@@ -385,3 +385,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
   candidates.forEach((el) => observer.observe(el));
 })();
+
+
+/* Refined site-wide editorial motion: staggered reveals and a responsive header. */
+(() => {
+  const init = () => {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const header = document.querySelector('.top');
+    const updateHeader = () => {
+      if (header) header.classList.toggle('ministry-scrolled', window.scrollY > 24);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    if (reduceMotion) return;
+    const cards = document.querySelectorAll(
+      'main section .card, main section .news-card, main section .publication-card, ' +
+      '.about-priority-grid article, .about-purpose-cards article, .programme-card, ' +
+      '.department-card, .leadership-card, .gallery-item'
+    );
+    cards.forEach((el, index) => {
+      el.style.setProperty('--ministry-delay', ((index % 4) * 80) + 'ms');
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
