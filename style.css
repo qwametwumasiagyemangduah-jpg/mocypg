@@ -1605,3 +1605,108 @@ img{transition:filter .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
  .top,button,.btn,a.button,.featured-card,.text-link,img{transition:none!important}
  .top nav a::after,.top .nav-links a::after{transition:none!important}
 }
+
+
+/* =========================================================
+   Institutional design refinement — restrained, editorial,
+   and publication-led rather than decorative.
+   ========================================================= */
+:root {
+  --navy:#091a31;
+  --blue:#173b63;
+  --gold:#b99a5d;
+  --paper:#f5f5f2;
+  --ink:#182638;
+  --muted:#687586;
+  --line:#dfe3e7;
+}
+body { font-family:Arial, Helvetica, sans-serif; letter-spacing:0; }
+h1,h2,h3,.brand strong,.resource-links b,.person-info h3,.notice strong,.contact-card h3 {
+  font-family:Georgia, 'Times New Roman', serif;
+  letter-spacing:-.025em;
+}
+.top {
+  min-height:76px; padding:10px max(5vw,28px);
+  box-shadow:0 2px 12px #07172f08; backdrop-filter:none;
+}
+.brand img { border-radius:2px; border:0; background:transparent; padding:0; }
+.brand strong { font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:.01em; }
+.brand span { font-size:10px; letter-spacing:.015em; }
+.top nav { gap:clamp(10px,1.25vw,19px); }
+.top nav a { font-size:10px; font-weight:600; letter-spacing:.015em; border-bottom-width:1px; }
+.hero {
+  min-height:540px; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  padding:76px max(8vw,32px); background:var(--navy);
+}
+.hero:before { opacity:.035; background-size:64px 64px; }
+.hero:after { height:2px; background:var(--gold); }
+.hero h1 { font-family:Georgia,'Times New Roman',serif; font-size:clamp(42px,5vw,64px); font-weight:500; line-height:1.12; letter-spacing:-.04em; }
+.hero h1 em,.page-hero h1 em,.section h2 em { color:#d6bd8d; }
+.hero .lead { font-size:14px; max-width:570px; color:#d0d7e0; }
+.eyebrow { font-size:9px; letter-spacing:.16em; color:#92733d; }
+.hero-art { min-height:350px; }
+.hero-art .orb,.hero-art .tech-card,.hero-art .stat { display:none!important; }
+.hero-art:after {
+  content:"COMMUNICATIONS  /  DIGITAL TECHNOLOGY  /  INNOVATION";
+  display:flex; align-items:flex-end; justify-content:flex-end;
+  width:min(100%,440px); min-height:250px; padding:26px;
+  border-left:1px solid #b99a5d; border-bottom:1px solid #ffffff35;
+  color:#d9c59d; font-size:10px; font-weight:600; letter-spacing:.17em;
+  line-height:2; text-align:right;
+  background:linear-gradient(135deg,#ffffff08,transparent 65%);
+}
+.btn { border-radius:2px; box-shadow:none; font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:600; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+.btn:hover { transform:none; box-shadow:none; }
+.gold { background:var(--gold); color:#101d2e; }
+.gold:hover { background:#d0b77f; }
+.outline { border:1px solid #8794a6; }
+.ticker { min-height:52px; background:#ebe8e0; border-bottom:1px solid #ded9ce; letter-spacing:.14em; }
+.section { padding-top:78px; padding-bottom:78px; }
+.section h2,.intro h2,.resources h2 { font-family:Georgia,'Times New Roman',serif; font-weight:500; letter-spacing:-.035em; }
+.intro,.resources { background:#fff; }
+.dark-section { background:#0b203b; }
+.dark-section:before { display:none; }
+.focus-grid { gap:0; border-top:1px solid #ffffff2b; border-bottom:1px solid #ffffff2b; }
+.focus-grid article { min-height:190px; padding:26px 28px; border:0; border-right:1px solid #ffffff2b; }
+.focus-grid article:last-child { border-right:0; }
+.focus-grid h3 { font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:500; }
+.callout { background:#eeece6; }
+.values article,.dept,.person,.empty-state,.quick-access-card,.home-update-card {
+  border-radius:0!important; box-shadow:none!important;
+}
+.values article { border-top:2px solid var(--gold); }
+.person { border:1px solid var(--line); }
+.portrait { background:#e9e9e5; }
+.person-info h3 { font-family:Georgia,'Times New Roman',serif; font-size:17px; font-weight:500; }
+.dept { border:1px solid var(--line); }
+.resource-links a { padding:19px 0; }
+.resource-links b { font-family:Georgia,'Times New Roman',serif; font-size:17px; font-weight:500; }
+.page-hero { background:var(--navy); }
+.page-hero:after { font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:160px; opacity:.55; }
+.textlink { gap:12px; font-size:11px; }
+.textlink span { color:#94733b; }
+.card,.news-card,.publication-card,.programme-card,.department-card,.leadership-card,.gallery-item,
+.about-priority-grid article,.about-purpose-cards article,.quick-access-card,.home-update-card {
+  border-radius:0!important; box-shadow:none!important; transform:none!important;
+}
+.card:hover,.news-card:hover,.publication-card:hover,.programme-card:hover,.department-card:hover,
+.leadership-card:hover,.gallery-item:hover,.quick-access-card:hover,.home-update-card:hover {
+  transform:none!important; box-shadow:none!important;
+}
+a,button { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+footer { background:#061326; }
+.social { border-radius:2px; }
+.social:hover { background:#263c57; }
+@media(max-width:760px) {
+  .hero { min-height:auto; padding:58px 25px 30px; }
+  .hero-art { min-height:150px; margin-top:15px; }
+  .hero-art:after { min-height:115px; width:100%; font-size:8px; padding:16px; }
+  .focus-grid { grid-template-columns:1fr; }
+  .focus-grid article { border-right:0; border-bottom:1px solid #ffffff2b; min-height:0; }
+  .focus-grid article:last-child { border-bottom:0; }
+  .section { padding-top:58px; padding-bottom:58px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
