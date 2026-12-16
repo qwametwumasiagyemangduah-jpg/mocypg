@@ -1507,3 +1507,53 @@ h1, h2, h3, h4, h5, h6,
 html, body, body *, body *::before, body *::after {
   font-family: 'Sora', sans-serif !important;
 }
+
+
+/* Editorial motion polish — matched to the JulietWrites animation language */
+@keyframes ministry-watermark-drift {
+  0%,100% { transform: scale(1) translate3d(0,0,0); }
+  50% { transform: scale(1.025) translate3d(-8px,5px,0); }
+}
+@keyframes ministry-accent-drift {
+  0%,100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(12px,-10px,0); }
+}
+.hero::before { animation: ministry-watermark-drift 20s ease-in-out infinite; transform-origin:center; }
+.top {
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.top.ministry-scrolled {
+  box-shadow: 0 10px 32px rgba(0,0,0,.2);
+  border-bottom-color: rgba(215,182,111,.28);
+}
+.reveal-on-scroll {
+  transition-delay: var(--ministry-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-revealed { will-change:auto; }
+.card, .news-card, .publication-card, .about-priority-grid article,
+.about-purpose-cards article, .programme-card, .department-card,
+.leadership-card, .gallery-item {
+  transition: transform .38s cubic-bezier(.2,.7,.2,1), box-shadow .38s ease,
+    border-color .35s ease, background-color .35s ease;
+}
+.card:hover, .news-card:hover, .publication-card:hover,
+.about-priority-grid article:hover, .about-purpose-cards article:hover,
+.programme-card:hover, .department-card:hover, .leadership-card:hover,
+.gallery-item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 42px rgba(4,18,38,.2);
+}
+nav a::after, .nav-links a::after { transition: right .32s cubic-bezier(.2,.7,.2,1); }
+button:hover, .btn:hover, a.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+.hero-copy > * { animation: ministryFadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero-copy > *:nth-child(2) { animation-delay: .1s; }
+.hero-copy > *:nth-child(3) { animation-delay: .2s; }
+.hero-copy > *:nth-child(4) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation:none!important; }
+  .reveal-on-scroll { transition:none!important; }
+}
