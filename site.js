@@ -410,3 +410,41 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
+
+
+/* Exact JulietWrites-style reveal observer and shrinking header, mapped to Ministry pages. */
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.top');
+  const updateHeader = () => { if (header) header.classList.toggle('jw-scrolled', window.scrollY > 24); };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  if (reduce) return;
+  const targets = document.querySelectorAll(
+    'main section, .section, .page-hero, .programme-banner, .card, .news-card, ' +
+    '.publication-card, .about-priority-grid article, .about-purpose-cards article, ' +
+    '.programme-card, .department-card, .leadership-card, .gallery-item, ' +
+    '.featured-card, .stat, .tech-card, .resource-links'
+  );
+  targets.forEach((el, index) => {
+    if (el.classList.contains('jw-reveal')) return;
+    el.classList.add('jw-reveal');
+    if (el.matches('.card,.news-card,.publication-card,.programme-card,.department-card,.leadership-card,.gallery-item')) {
+      el.style.setProperty('--jw-delay', ((index % 4) * 85) + 'ms');
+    }
+  });
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('jw-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('jw-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -45px 0px' });
+  targets.forEach(el => observer.observe(el));
+})();
