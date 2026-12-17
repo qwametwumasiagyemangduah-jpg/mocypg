@@ -448,3 +448,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: .12, rootMargin: '0px 0px -45px 0px' });
   targets.forEach(el => observer.observe(el));
 })();
+
+
+/* Scroll-triggered motion for page headings, editorial cards and imagery. */
+(() => {
+  const start = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const headings = document.querySelectorAll('main h2, .page-hero h1');
+    headings.forEach(el => {
+      if (reduced) el.classList.add('moc-heading-in');
+    });
+    const selectors = [
+      '.section-head', '.home-update-heading', '.home-update-card',
+      '.quick-access-card', '.person', '.dept', '.values article',
+      '.resource-links a', '.resource-list article', '.contact-card',
+      '.notice', '.empty-state', '.gallery-item', '.focus-grid article',
+      '.leadership-card', '.publication-card', '.programme-card'
+    ].join(',');
+    const items = [...document.querySelectorAll(selectors)];
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('moc-in'));
+      headings.forEach(el => el.classList.add('moc-heading-in'));
+      return;
+    }
+    items.forEach((el,i) => {
+      el.classList.add('moc-motion');
+      el.style.setProperty('--moc-delay', ((i % 4) * 75) + 'ms');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('moc-in');
+        observer.unobserve(entry.target);
+      });
+    }, {threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    items.forEach(el => observer.observe(el));
+    const headingObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('moc-heading-in');
+        headingObserver.unobserve(entry.target);
+      });
+    }, {threshold:.5});
+    headings.forEach(el => headingObserver.observe(el));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
