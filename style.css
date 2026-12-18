@@ -1869,3 +1869,23 @@ body { animation:ministryPageEnter .55s ease both; }
   .resource-links a,.contact-card,.notice,.portrait img,.gallery-item img,
   .btn,.social,.textlink { transition:none!important; }
 }
+
+
+/* Social media icon links — refined brand treatment */
+footer .socials{display:flex;align-items:center;gap:12px;margin-top:22px}
+footer .socials .social{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;min-width:44px;border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;background:rgba(255,255,255,.07);
+  box-shadow:0 5px 16px rgba(0,0,0,.12);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+footer .socials .social svg{width:19px;height:19px;fill:#fff;transition:transform .25s ease}
+footer .socials .social:hover,footer .socials .social:focus-visible{
+  transform:translateY(-5px);background:#d9b56d;border-color:#d9b56d;
+  box-shadow:0 10px 24px rgba(217,181,109,.25);outline:none
+}
+footer .socials .social:hover svg,footer .socials .social:focus-visible svg{transform:scale(1.12)}
+footer .socials .social:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){footer .socials{gap:10px}footer .socials .social{width:42px;height:42px;min-width:42px}}
+@media(prefers-reduced-motion:reduce){footer .socials .social,footer .socials .social svg{transition:none}}
