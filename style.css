@@ -1783,3 +1783,89 @@ footer { background:#061326; }
   .section h2:after,.page-hero h1:after { transform:none!important; transition:none!important; }
   .hero:after { animation:none!important; }
 }
+
+
+/* December motion refresh — polished, restrained and mobile-friendly. */
+@keyframes ministryPageEnter {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes ministryHeroRise {
+  from { opacity:0; transform:translate3d(0,22px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes ministryCrestBreath {
+  0%,100% { background-position:50% 50%; }
+  50% { background-position:52% 48%; }
+}
+body { animation:ministryPageEnter .55s ease both; }
+.hero-copy > * {
+  animation: ministryHeroRise .8s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-copy > :nth-child(1) { animation-delay:.08s; }
+.hero-copy > :nth-child(2) { animation-delay:.16s; }
+.hero-copy > :nth-child(3) { animation-delay:.24s; }
+.hero-copy > :nth-child(4) { animation-delay:.32s; }
+.hero-copy > :nth-child(5) { animation-delay:.4s; }
+.hero::before {
+  background-position:50% 50%;
+  animation:ministryCrestBreath 22s ease-in-out infinite;
+}
+.top {
+  transition:box-shadow .35s ease,background-color .35s ease,border-color .35s ease;
+}
+.top.ministry-scrolled,.top.jw-scrolled {
+  box-shadow:0 8px 28px rgba(7,25,48,.12);
+}
+.top nav a,.top .nav-links a {
+  transition:color .25s ease,opacity .25s ease;
+}
+.top nav a::after,.top .nav-links a::after {
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.top nav a:hover::after,.top nav a.active::after,
+.top .nav-links a:hover::after,.top .nav-links a.active::after {
+  transform:scaleX(1);
+}
+.person,.dept,.values article,.quick-access-card,.home-update-card,
+.focus-grid article,.resource-links a,.contact-card,.notice {
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),
+    border-color .35s ease,box-shadow .35s ease,background-color .35s ease;
+}
+.person:hover,.dept:hover,.values article:hover,.quick-access-card:hover,
+.home-update-card:hover,.focus-grid article:hover,.contact-card:hover {
+  transform:translateY(-4px)!important;
+  box-shadow:0 14px 30px rgba(9,26,49,.10)!important;
+}
+.portrait img,.gallery-item img {
+  transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s ease;
+}
+.person:hover .portrait img,.gallery-item:hover img {
+  transform:scale(1.045);
+  filter:saturate(1.06);
+}
+.btn,.social,.textlink {
+  transition:transform .25s ease,background-color .25s ease,
+    color .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.btn:hover,.social:hover { transform:translateY(-2px)!important; }
+.textlink:hover { gap:18px; }
+.section h2:after,.page-hero h1:after {
+  transition:transform .8s cubic-bezier(.2,.7,.2,1) .12s;
+}
+@media (max-width:760px) {
+  .hero-copy > * { animation-duration:.65s; }
+  .person:hover,.dept:hover,.values article:hover,
+  .quick-access-card:hover,.home-update-card:hover {
+    transform:translateY(-2px)!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body,.hero-copy>*,.hero::before { animation:none!important; }
+  .top,.top nav a,.top .nav-links a,.person,.dept,.values article,
+  .quick-access-card,.home-update-card,.focus-grid article,
+  .resource-links a,.contact-card,.notice,.portrait img,.gallery-item img,
+  .btn,.social,.textlink { transition:none!important; }
+}
