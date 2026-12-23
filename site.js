@@ -497,25 +497,36 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-/* Seasonal Christmas decorations: removed automatically after 26 December 2026, Ghana time. */
+
+
+/* Christmas decorations remain through 1 January 2027 (Ghana time). */
 (() => {
-  const expiresAt = new Date('2026-12-27T00:00:00+00:00').getTime();
+  const expiresAt = new Date('2027-01-02T00:00:00+00:00').getTime();
   if (Date.now() >= expiresAt) return;
-  document.body.classList.add('christmas-mode');
-  const layer = document.createElement('div');
-  layer.className = 'christmas-snow-layer';
-  layer.setAttribute('aria-hidden','true');
-  const symbols = ['✦','❄','✧'];
-  for (let i=0;i<16;i++) {
-    const flake=document.createElement('span');
-    flake.className='christmas-snowflake';
-    flake.textContent=symbols[i%symbols.length];
-    flake.style.left=((i*37)%100)+'%';
-    flake.style.animationDuration=(13+(i%7)*2)+'s';
-    flake.style.animationDelay=(-((i*3)%18))+'s';
-    flake.style.setProperty('--drift',(((i%5)-2)*28)+'px');
-    flake.style.fontSize=(9+(i%4)*3)+'px';
-    layer.appendChild(flake);
-  }
-  document.body.appendChild(layer);
+  const activate = () => {
+    document.body.classList.add('christmas-mode');
+    if (document.querySelector('.christmas-snow-layer')) return;
+    const garland=document.createElement('div');
+    garland.className='christmas-garland';
+    garland.setAttribute('aria-hidden','true');
+    document.body.appendChild(garland);
+    const layer=document.createElement('div');
+    layer.className='christmas-snow-layer';
+    layer.setAttribute('aria-hidden','true');
+    const symbols=['✦','❄','✧','❅'];
+    for(let i=0;i<22;i++){
+      const flake=document.createElement('span');
+      flake.className='christmas-snowflake';
+      flake.textContent=symbols[i%symbols.length];
+      flake.style.left=((i*37)%100)+'%';
+      flake.style.animationDuration=(12+(i%8)*2)+'s';
+      flake.style.animationDelay=(-((i*3)%18))+'s';
+      flake.style.setProperty('--drift',(((i%5)-2)*32)+'px');
+      flake.style.fontSize=(11+(i%4)*4)+'px';
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',activate,{once:true});
+  else activate();
 })();
