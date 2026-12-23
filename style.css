@@ -1889,3 +1889,27 @@ footer .socials .social:hover svg,footer .socials .social:focus-visible svg{tran
 footer .socials .social:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:760px){footer .socials{gap:10px}footer .socials .social{width:42px;height:42px;min-width:42px}}
 @media(prefers-reduced-motion:reduce){footer .socials .social,footer .socials .social svg{transition:none}}
+
+
+/* Temporary Christmas presentation — automatically active through 26 Dec 2026 (Ghana time). */
+body.christmas-mode .top{border-bottom:2px solid #c9a35e;position:sticky}
+body.christmas-mode .top:after{content:"✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦";position:absolute;left:0;right:0;bottom:-13px;height:12px;display:flex;justify-content:space-around;align-items:center;color:#b18a43;font-size:10px;letter-spacing:.3em;pointer-events:none;z-index:2}
+body.christmas-mode footer{border-top:3px solid #b18a43;position:relative}
+body.christmas-mode .section-head:after,
+body.christmas-mode .home-update-heading:after{content:"✧";color:#b18a43;font-size:22px;margin-left:auto}
+.christmas-message{background:linear-gradient(135deg,#f7f4eb,#fff 52%,#edf3ed);position:relative;overflow:hidden;text-align:center}
+.christmas-message:before,.christmas-message:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #b18a4340;border-radius:50%;pointer-events:none}
+.christmas-message:before{left:-90px;top:-80px;box-shadow:0 0 0 18px #b18a4309,0 0 0 38px #b18a4307}
+.christmas-message:after{right:-90px;bottom:-90px;box-shadow:0 0 0 18px #b18a4309,0 0 0 38px #b18a4307}
+.christmas-message-inner{position:relative;z-index:1;max-width:850px;margin:0 auto;padding:12px 0}
+.christmas-kicker{display:inline-block;margin:0 auto 18px;padding:8px 15px;border:1px solid #d9b56d88;border-radius:30px;color:#987333;font-size:10px;font-weight:800;letter-spacing:.17em}
+.christmas-message h2{font-size:clamp(30px,4vw,48px);color:#102b4b;margin:0 auto 22px;max-width:780px}
+.christmas-message h2 em{color:#9a7130;font-style:normal}
+.christmas-message-inner>p:not(.eyebrow){max-width:730px;margin:0 auto 14px;color:#596779;font-size:14px;line-height:1.9}
+.christmas-message-inner .christmas-signoff{color:#173e31!important;font-weight:700;margin-top:22px!important}
+.christmas-signature{display:block;margin-top:18px;color:#8c713e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.christmas-snow-layer{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden}
+.christmas-snowflake{position:absolute;top:-24px;color:#b18a43;opacity:.45;font-size:12px;animation:christmas-fall linear infinite}
+@keyframes christmas-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){.christmas-snowflake{animation:none;display:none}}
+@media(max-width:760px){body.christmas-mode .top:after{font-size:8px;letter-spacing:.15em}.christmas-message{padding-top:55px;padding-bottom:55px}.christmas-kicker{font-size:9px}.christmas-signature{line-height:1.8}}
