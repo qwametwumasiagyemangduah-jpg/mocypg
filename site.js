@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded',()=>{\n  // Time-aware welcome toast: homepage only, using Ghana local time.
+document.addEventListener('DOMContentLoaded',()=>{
+  // Time-aware welcome toast: homepage only, using Ghana local time.
   const pagePath = window.location.pathname.replace(/\/+$/, '') || '/';
   if (pagePath === '/' || pagePath === '/index.html') {
     try {
