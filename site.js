@@ -499,30 +499,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-/* Christmas decorations remain through 1 January 2027 (Ghana time). */
+
+/* Christmas decorations — guaranteed DOM injection on every public page until Jan 2, Ghana time. */
 (() => {
   const expiresAt = new Date('2027-01-02T00:00:00+00:00').getTime();
   if (Date.now() >= expiresAt) return;
   const activate = () => {
+    if (!document.body || document.body.dataset.christmasDecorated === 'yes') return;
+    document.body.dataset.christmasDecorated = 'yes';
     document.body.classList.add('christmas-mode');
-    if (document.querySelector('.christmas-snow-layer')) return;
-    const garland=document.createElement('div');
-    garland.className='christmas-garland';
-    garland.setAttribute('aria-hidden','true');
-    document.body.appendChild(garland);
+    const add = (cls, html, label) => {
+      const el = document.createElement('div');
+      el.className = cls;
+      el.innerHTML = html;
+      el.setAttribute('aria-hidden','true');
+      if (label) el.setAttribute('role','presentation');
+      document.body.appendChild(el);
+    };
+    add('christmas-lights', Array.from({length:22},(_,i)=>'<span style="animation-delay:'+((i%7)*-.19)+'s"></span>').join(''));
+    add('christmas-sleigh','🦌 🦌 🛷 🎅');
+    add('christmas-bells','<span>🔔</span><span>🎀</span><span>🔔</span>');
+    add('christmas-corner left','🎄');
+    add('christmas-corner right','🎄');
+    add('christmas-gifts','🎁 ✨ 🎁');
     const layer=document.createElement('div');
     layer.className='christmas-snow-layer';
     layer.setAttribute('aria-hidden','true');
-    const symbols=['✦','❄','✧','❅'];
-    for(let i=0;i<22;i++){
+    const symbols=['❄','✦','❅','✧'];
+    for(let i=0;i<30;i++){
       const flake=document.createElement('span');
       flake.className='christmas-snowflake';
       flake.textContent=symbols[i%symbols.length];
       flake.style.left=((i*37)%100)+'%';
-      flake.style.animationDuration=(12+(i%8)*2)+'s';
+      flake.style.animationDuration=(10+(i%9)*2)+'s';
       flake.style.animationDelay=(-((i*3)%18))+'s';
-      flake.style.setProperty('--drift',(((i%5)-2)*32)+'px');
-      flake.style.fontSize=(11+(i%4)*4)+'px';
+      flake.style.setProperty('--drift',(((i%5)-2)*35)+'px');
+      flake.style.fontSize=(12+(i%4)*4)+'px';
       layer.appendChild(flake);
     }
     document.body.appendChild(layer);
