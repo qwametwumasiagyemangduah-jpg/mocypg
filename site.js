@@ -500,45 +500,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-/* Christmas decorations — guaranteed DOM injection on every public page until Jan 2, Ghana time. */
+
+/* Christmas cartoon scene: animated SVG characters injected on every public page until Jan 2. */
 (() => {
-  const expiresAt = new Date('2027-01-02T00:00:00+00:00').getTime();
-  if (Date.now() >= expiresAt) return;
-  const activate = () => {
-    if (!document.body || document.body.dataset.christmasDecorated === 'yes') return;
-    document.body.dataset.christmasDecorated = 'yes';
-    document.body.classList.add('christmas-mode');
-    const add = (cls, html, label) => {
-      const el = document.createElement('div');
-      el.className = cls;
-      el.innerHTML = html;
-      el.setAttribute('aria-hidden','true');
-      if (label) el.setAttribute('role','presentation');
-      document.body.appendChild(el);
-    };
-    add('christmas-lights', Array.from({length:22},(_,i)=>'<span style="animation-delay:'+((i%7)*-.19)+'s"></span>').join(''));
-    add('christmas-sleigh','🦌 🦌 🛷 🎅');
-    add('christmas-bells','<span>🔔</span><span>🎀</span><span>🔔</span>');
-    add('christmas-corner left','🎄');
-    add('christmas-corner right','🎄');
-    add('christmas-gifts','🎁 ✨ 🎁');
-    const layer=document.createElement('div');
-    layer.className='christmas-snow-layer';
-    layer.setAttribute('aria-hidden','true');
-    const symbols=['❄','✦','❅','✧'];
-    for(let i=0;i<30;i++){
-      const flake=document.createElement('span');
-      flake.className='christmas-snowflake';
-      flake.textContent=symbols[i%symbols.length];
-      flake.style.left=((i*37)%100)+'%';
-      flake.style.animationDuration=(10+(i%9)*2)+'s';
-      flake.style.animationDelay=(-((i*3)%18))+'s';
-      flake.style.setProperty('--drift',(((i%5)-2)*35)+'px');
-      flake.style.fontSize=(12+(i%4)*4)+'px';
-      layer.appendChild(flake);
-    }
-    document.body.appendChild(layer);
-  };
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',activate,{once:true});
-  else activate();
+ const expiresAt = new Date('2027-01-02T00:00:00+00:00').getTime();
+ if(Date.now()>=expiresAt)return;
+ const start=()=>{
+  if(!document.body||document.body.dataset.xmasCartoons==='yes')return;
+  document.body.dataset.xmasCartoons='yes';
+  document.body.classList.add('christmas-mode');
+  const add=(cls,markup)=>{const el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');el.innerHTML=markup;document.body.appendChild(el);};
+  add('christmas-lights',Array.from({length:26},(_,i)=>'<span style="animation-delay:'+((i%8)*-.2)+'s"></span>').join(''));
+  add('xmas-cartoon-sleigh',`
+  <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+   <g stroke="#593b27" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 63 Q7 45 19 35 Q29 28 39 43" fill="none" stroke="#b52d32" stroke-width="5"/>
+    <g fill="#9a6038">
+     <ellipse cx="58" cy="72" rx="28" ry="15"/><circle cx="78" cy="55" r="13"/><path d="M82 43l8-12 5 17" fill="#9a6038"/><path d="M46 84l-5 17m25-15 3 17" fill="none" stroke-width="6"/>
+     <ellipse cx="116" cy="72" rx="27" ry="14"/><circle cx="135" cy="55" r="12"/><path d="M139 44l8-11 4 16" fill="#9a6038"/><path d="M105 84l-4 17m24-16 3 16" fill="none" stroke-width="6"/>
+    </g>
+    <path d="M39 62 Q31 51 24 47m75 15q-10-14-18-16m62 16q-8-13-16-15" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M153 76 Q190 94 220 77 L242 65" fill="none" stroke="#d5ad50" stroke-width="3"/>
+    <path d="M174 82 Q220 109 274 89 L309 70 Q322 64 332 77 Q320 99 295 108 Q232 129 175 99Z" fill="#c52d36"/>
+    <path d="M178 82 Q231 101 278 83" fill="none" stroke="#f5d77c" stroke-width="6"/>
+    <path d="M191 96 Q245 124 302 100" fill="none" stroke="#f5d77c" stroke-width="4"/>
+    <circle cx="252" cy="58" r="18" fill="#f2c9a5"/><path d="M235 56q1-27 22-23 18 3 14 25l-9-9-14 1Z" fill="#fff"/>
+    <path d="M235 48q-2-21 18-25 23 0 23 22l-10-6-18 2Z" fill="#c52d36"/>
+    <path d="M234 38q20-13 42 0" fill="none" stroke="#fff" stroke-width="7"/>
+    <circle cx="247" cy="58" r="2" fill="#38271d" stroke="none"/><circle cx="260" cy="58" r="2" fill="#38271d" stroke="none"/>
+    <path d="M248 67q6 5 11 0" fill="none" stroke="#9a493d" stroke-width="2"/>
+    <path d="M229 73q20 18 43 0l8 16q-28 19-57 0Z" fill="#f5f0e8"/>
+    <path d="M216 85q-13-7-20 3" fill="none" stroke="#f5f0e8" stroke-width="9"/>
+    <circle cx="332" cy="77" r="6" fill="#f4d26e"/>
+   </g>
+   <g fill="#f5d56b"><circle cx="22" cy="30" r="4"/><circle cx="151" cy="34" r="4"/><circle cx="170" cy="22" r="3"/></g>
+   <g fill="#fff" opacity=".9"><path d="M11 16l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M163 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+  </svg>`);
+  add('xmas-cartoon-tree',`
+  <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+   <path d="M43 128h17v18H43z" fill="#80502e"/>
+   <path d="M51 9L22 53h16L12 83h25L5 116h91L63 83h25L62 53h16Z" fill="#17613e" stroke="#10472d" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M51 9L47 21l8 9-9 8 8 10-9 10 8 9-9 10 9 9-9 11" fill="none" stroke="#2f8b55" stroke-width="3"/>
+   <path d="M18 91q31 15 66 0M27 66q25 12 49 0" fill="none" stroke="#e3c36a" stroke-width="3"/>
+   <g stroke="#fff" stroke-width="1"><circle cx="35" cy="72" r="5" fill="#c52d36"/><circle cx="67" cy="91" r="5" fill="#e7c24f"/><circle cx="51" cy="48" r="5" fill="#c52d36"/><circle cx="31" cy="101" r="4" fill="#e7c24f"/><circle cx="72" cy="56" r="4" fill="#c52d36"/></g>
+   <path d="M51 0l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#f2c84b" stroke="#b68b32" stroke-width="1.5"/>
+  </svg>`);
+  add('xmas-cartoon-snowman',`
+  <svg viewBox="0 0 105 140" xmlns="http://www.w3.org/2000/svg">
+   <circle cx="52" cy="100" r="34" fill="#fff" stroke="#b8d1dc" stroke-width="2"/><circle cx="52" cy="48" r="25" fill="#fff" stroke="#b8d1dc" stroke-width="2"/>
+   <path d="M30 28h44l-5-19H36Z" fill="#c52d36" stroke="#7f2028" stroke-width="2"/><path d="M28 28h48v7H28Z" fill="#17613e"/>
+   <circle cx="44" cy="45" r="2.8" fill="#283b4b"/><circle cx="61" cy="45" r="2.8" fill="#283b4b"/>
+   <path d="M51 51l18 5-18 5Z" fill="#ef9a32"/><path d="M45 65q8 8 16 0" fill="none" stroke="#a44b45" stroke-width="2"/>
+   <path d="M22 83q30 13 60 0l-4 13q-27 12-52 0Z" fill="#17613e"/><path d="M66 91l12 18-8 3-10-18" fill="#c52d36"/>
+   <circle cx="52" cy="91" r="3" fill="#263849"/><circle cx="52" cy="105" r="3" fill="#263849"/><circle cx="52" cy="119" r="3" fill="#263849"/>
+   <path d="M19 93L4 82m82 11 14-12" stroke="#80502e" stroke-width="4" stroke-linecap="round"/>
+   <g fill="#f2c84b"><circle cx="22" cy="40" r="2"/><circle cx="83" cy="49" r="2"/></g>
+  </svg>`);
+  add('xmas-cartoon-gifts','🎁 🎀 🎁');
+  add('xmas-cartoon-bells','🔔');
+  const snow=document.createElement('div');snow.className='christmas-snow-layer';snow.setAttribute('aria-hidden','true');
+  for(let i=0;i<28;i++){const f=document.createElement('span');f.className='christmas-snowflake';f.textContent=['❄','✦','❅'][i%3];f.style.left=((i*37)%100)+'%';f.style.animationDuration=(11+i%8*2)+'s';f.style.animationDelay=(-i%17)+'s';f.style.setProperty('--drift',((i%5-2)*30)+'px');snow.appendChild(f);}
+  document.body.appendChild(snow);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
