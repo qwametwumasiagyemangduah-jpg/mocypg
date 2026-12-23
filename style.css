@@ -1954,3 +1954,19 @@ body.christmas-mode{--xmas-red:#b52d32;--xmas-green:#17613e;--xmas-gold:#d7ae58}
 .christmas-snow-layer{z-index:9994!important}
 @media(max-width:600px){.christmas-lights{height:26px}.christmas-lights span{width:8px;height:12px;margin-top:9px}.christmas-sleigh{top:30px}.christmas-bells{top:35px}.christmas-corner{font-size:43px}.christmas-gifts{bottom:2px}}
 @media(prefers-reduced-motion:reduce){.christmas-lights span,.christmas-sleigh{animation:none!important}.christmas-sleigh{left:auto;right:8px}}
+
+/* Animated Christmas cartoon illustrations */
+.xmas-cartoon-sleigh{position:fixed;top:48px;left:-390px;width:340px;height:150px;z-index:10000;pointer-events:none;animation:xmasCartoonFlight 22s linear infinite;filter:drop-shadow(0 5px 5px #152b2330)}
+.xmas-cartoon-sleigh svg{width:100%;height:100%;overflow:visible}
+@keyframes xmasCartoonFlight{0%{transform:translateX(0) translateY(0) rotate(-2deg)}25%{transform:translateX(28vw) translateY(-12px) rotate(1deg)}50%{transform:translateX(58vw) translateY(3px) rotate(-1deg)}75%{transform:translateX(88vw) translateY(-10px) rotate(1deg)}100%{transform:translateX(calc(100vw + 430px)) translateY(0) rotate(-2deg)}}
+.xmas-cartoon-tree{position:fixed;bottom:10px;left:12px;width:100px;height:150px;z-index:10001;pointer-events:none;transform-origin:bottom center;animation:xmasTreeSway 3s ease-in-out infinite}
+.xmas-cartoon-tree svg,.xmas-cartoon-snowman svg{width:100%;height:100%}
+@keyframes xmasTreeSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.xmas-cartoon-snowman{position:fixed;bottom:8px;right:18px;width:105px;height:140px;z-index:10001;pointer-events:none;animation:xmasSnowmanBob 2.7s ease-in-out infinite}
+@keyframes xmasSnowmanBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.xmas-cartoon-gifts{position:fixed;bottom:8px;left:125px;z-index:10001;pointer-events:none;font-size:38px;filter:drop-shadow(0 3px 3px #0002);animation:xmasGiftBounce 1.8s ease-in-out infinite}
+@keyframes xmasGiftBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.xmas-cartoon-bells{position:fixed;top:43px;right:14px;z-index:10001;pointer-events:none;font-size:34px;animation:xmasBellSwing 1.4s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes xmasBellSwing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media(max-width:600px){.xmas-cartoon-sleigh{top:34px;width:255px;height:112px}.xmas-cartoon-tree{width:65px;height:100px;left:3px;bottom:5px}.xmas-cartoon-snowman{width:68px;height:95px;right:5px;bottom:5px}.xmas-cartoon-gifts{font-size:24px;left:70px;bottom:3px}.xmas-cartoon-bells{top:30px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.xmas-cartoon-sleigh,.xmas-cartoon-tree,.xmas-cartoon-snowman,.xmas-cartoon-gifts,.xmas-cartoon-bells{animation:none!important}}
