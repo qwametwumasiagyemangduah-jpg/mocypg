@@ -495,3 +495,27 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
 })();
+
+
+/* Seasonal Christmas decorations: removed automatically after 26 December 2026, Ghana time. */
+(() => {
+  const expiresAt = new Date('2026-12-27T00:00:00+00:00').getTime();
+  if (Date.now() >= expiresAt) return;
+  document.body.classList.add('christmas-mode');
+  const layer = document.createElement('div');
+  layer.className = 'christmas-snow-layer';
+  layer.setAttribute('aria-hidden','true');
+  const symbols = ['✦','❄','✧'];
+  for (let i=0;i<16;i++) {
+    const flake=document.createElement('span');
+    flake.className='christmas-snowflake';
+    flake.textContent=symbols[i%symbols.length];
+    flake.style.left=((i*37)%100)+'%';
+    flake.style.animationDuration=(13+(i%7)*2)+'s';
+    flake.style.animationDelay=(-((i*3)%18))+'s';
+    flake.style.setProperty('--drift',(((i%5)-2)*28)+'px');
+    flake.style.fontSize=(9+(i%4)*3)+'px';
+    layer.appendChild(flake);
+  }
+  document.body.appendChild(layer);
+})();
